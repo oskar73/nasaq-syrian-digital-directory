@@ -18,12 +18,19 @@ var t=(ap==="dark"||ap==="light")?ap:JSON.parse(localStorage.getItem("sdd:theme"
 if(t!=="dark"&&t!=="light")t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);
 document.documentElement.style.colorScheme=t;
+/* تجربة الزجاج (اختيارية، مطفأة افتراضياً): لا تُضبط السمة إلا إن
+   فعّلها الزائر بنفسه من استوديو المظهر وحُفظ اختياره، فتبقى أول
+   زيارة والحالة الافتراضية مطابقة للتصميم الأصلي تماماً. تُقرأ هنا
+   قبل أول رسم حتى لا تومض النسخة الأصلية عند العودة مفعّلاً. */
+if(localStorage.getItem("sdd:glass-experiment")==="1")
+  document.documentElement.setAttribute("data-glass","on");
 /* الثيم المحفوظ كاملاً (ورد شامي وأي سمة/لون/خلفية) يُطبَّق هنا
    متزامناً قبل أول رسم بنفس اشتقاق applyCustomColors حرفياً، فلا
    تومض الزرقاء الافتراضية أبداً عند العودة أو التحديث، وتُكتم
    الانتقالات أثناء الإقلاع حتى لا يتحرك اللون من قيمة إلى أخرى. */
 document.documentElement.classList.add("theme-init");
-var ROSE_ACCENT="#E85D8A",ROSE_BG="#1E0E1A",SYRIAN_ACCENT="#176B43",SYRIAN_BG="#101B16";
+var ROSE_ACCENT="#E85D8A",ROSE_BG="#1E0E1A",SYRIAN_ACCENT="#176B43",SYRIAN_BG="#101B16",
+    GLASS_ACCENT="#5565E4",GLASS_BG="#0A0F24";
 function validHex(h){return /^#[0-9a-fA-F]{6}$/.test(h||"")}
 function hexRgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
 function rgbHex(r,g,b){function f(v){v=Math.max(0,Math.min(255,Math.round(v)));
@@ -165,6 +172,44 @@ function ensureContrast(hex,bg,target){
       "--premium-shadow":"0 1px 2px rgba(4,10,7,.42),0 20px 44px -28px rgba(4,10,7,.82)",
       "--premium-shadow-hover":"0 2px 5px rgba(4,10,7,.48),0 28px 56px -30px rgba(4,10,7,.9)"};
     for(var sv in syrianVars)st.setProperty(sv,syrianVars[sv]);
+  }
+  if(dark&&accent.toUpperCase()===GLASS_ACCENT&&bgHex.toUpperCase()===GLASS_BG){
+    root.setAttribute("data-preset","glass");
+    var glassVars={
+      "--surface":"#12172F","--elevated":"#1A2042","--surface2":"#20274C",
+      "--ink":"#F4F6FF","--muted":"#B8C1DF","--line":"rgba(255,255,255,.12)",
+      "--primary":GLASS_ACCENT,"--primary-hover":"#6676EC",
+      "--primary-active":"#4656CC","--primary-ink":"#C9CFFF",
+      "--primary-soft":"rgba(139,124,246,.18)","--focus":"#B9C2FF","--on-primary":"#FFFFFF",
+      "--blue":GLASS_ACCENT,"--blue-deep":"#4353C4","--blue-dark":"#131A45",
+      "--blue-light":"#9AA8E8","--blue-soft":"#C9D2F5",
+      "--sky":"#93B4E8","--purple":"#A58FE8","--tip-bg":"rgba(14,18,40,.88)",
+      "--sky-ink":"#AEC6F2","--teal-ink":"#6FE3D2","--teal-soft":"rgba(63,200,180,.14)",
+      "--purple-ink":"#CBBBF5","--gold-ink":"#D9C48F",
+      "--champagne-ink":"#EAD9AC","--silver-ink":"#C2C9DE",
+      "--ornament":"#93A5DE","--ornament-warm":"#B7A6E8",
+      "--separator":"rgba(255,255,255,.10)","--border-gold":"rgba(255,255,255,.14)",
+      "--hairline-gold":"rgba(198,173,123,.28)",
+      "--red":"#FF8FA3","--fav-pink":"#F28BB4",
+      "--amber":"#E4C66A","--amber-soft":"rgba(228,198,106,.14)",
+      "--nav-glass":"rgba(13,17,38,.38)",
+      "--nav-border":"rgba(255,255,255,.12)",
+      "--dock-glass":"rgba(15,19,42,.40)",
+      "--dock-border":"rgba(255,255,255,.14)",
+      "--border":"rgba(255,255,255,.13)",
+      "--border-strong":"rgba(255,255,255,.21)",
+      "--glow":"rgba(124,110,240,.16)",
+      "--inner-hi":"inset 0 1px 0 rgba(255,255,255,.16)",
+      "--overlay":"rgba(4,6,20,.45)",
+      "--damascus":'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27104%27%20height%3D%27104%27%20viewBox%3D%270%200%20104%20104%27%3E%3Cpath%20d%3D%27M33%2033h38v38H33ZM52%2025l27%2027-27%2027-27-27ZM61.2%2055.8l-5.4%205.4h-7.6l-5.4-5.4v-7.6l5.4-5.4h7.6l5.4%205.4ZM52%2048.8l3.2%203.2-3.2%203.2-3.2-3.2ZM52-6.5l6.5%206.5-6.5%206.5-6.5-6.5ZM52%2097.5l6.5%206.5-6.5%206.5-6.5-6.5ZM-6.5%2052l6.5-6.5%206.5%206.5-6.5%206.5ZM97.5%2052l6.5-6.5%206.5%206.5-6.5%206.5ZM0-8l8%208-8%208-8-8ZM104-8l8%208-8%208-8-8ZM0%2096l8%208-8%208-8-8ZM104%2096l8%208-8%208-8-8ZM52%206.5V25M52%2079v18.5M6.5%2052H25M79%2052h18.5M4.5%204.5L33%2033M99.5%204.5L71%2033M4.5%2099.5L33%2071M99.5%2099.5L71%2071%27%20fill%3D%27none%27%20stroke%3D%27%238FA2F5%27%20stroke-opacity%3D%271%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E")',
+      "--shadow":"0 18px 42px -22px rgba(2,4,16,.66),0 4px 14px -8px rgba(2,4,16,.42)",
+      "--shadow-lg":"0 32px 70px -30px rgba(2,4,16,.78)",
+      "--card-shadow":"0 20px 44px -24px rgba(2,4,16,.68),0 5px 16px -9px rgba(2,4,16,.42)",
+      "--nav-shadow":"0 16px 38px -24px rgba(2,4,16,.70),inset 0 1px 0 rgba(255,255,255,.14)",
+      "--dock-shadow":"0 24px 52px -22px rgba(2,4,16,.72),0 6px 18px -9px rgba(2,4,16,.45),inset 0 1px 0 rgba(255,255,255,.16)",
+      "--premium-shadow":"0 22px 48px -26px rgba(2,4,16,.70)",
+      "--premium-shadow-hover":"0 28px 58px -28px rgba(2,4,16,.78)"};
+    for(var gv in glassVars)st.setProperty(gv,glassVars[gv]);
   }
   document.getElementById("themeColor").setAttribute("content",
     bgHex||(dark?"#0D1729":"#F3F7FF"));
@@ -5365,8 +5410,1214 @@ html[data-preset="syrian"] .home-hero .bigsearch .hero-go{
 @media(min-width:1600px){
   .wrap{max-width:1440px;padding-inline:48px}
 }
+
+/* ================================================================
+   «تجربة الزجاج» — تجربة اختيارية معزولة تماماً عن التصميم الأصلي
+   مطفأة افتراضياً، ولا توجد أي قاعدة منها إلا تحت
+   html[data-glass="on"] وداخل سطح المكتب (≥1024px) فقط، فإطفاؤها
+   يعيد التصميم الأصلي حرفياً بلا أي أثر، والجوال والتابلت لا
+   يُمَسّان أبداً. النطاق: شريط التنقل العلوي والشريط العائم
+   وبطاقات الوصول السريع في اللوحة الجانبية فقط — لا ثيمات ولا
+   ألوان ولا تخطيط ولا خطوط ولا مسافات جديدة؛ كل سطح مشتق من
+   متغيرات السمة النشطة نفسها فيعمل مع السمات الثماني والفاتح
+   والداكن. مفتاح التبديل في استوديو المظهر وحده.
+   ================================================================ */
+.glass-row{display:flex;align-items:center;gap:10px}
+.glass-row .pref-label small{white-space:normal}
+.glass-state{flex:none;font-size:12px;color:var(--muted);
+  font-weight:var(--fw-semibold);line-height:var(--lh-ui)}
+.glass-switch{flex:none;min-height:40px;padding:6px 2px;
+  display:grid;place-items:center;border-radius:999px}
+.gs-track{position:relative;width:50px;height:28px;border-radius:999px;
+  background:var(--surface2);border:1px solid var(--line);
+  transition:background-color .18s ease,border-color .18s ease}
+.gs-thumb{position:absolute;top:50%;inset-inline-start:3px;
+  width:20px;height:20px;border-radius:50%;background:var(--muted);
+  transform:translateY(-50%);
+  transition:transform .18s ease,background-color .18s ease}
+.glass-switch.on .gs-track{background:var(--primary);
+  border-color:var(--primary)}
+.glass-switch.on .gs-thumb{background:#fff;
+  transform:translateY(-50%) translateX(-22px)}
+[dir="ltr"] .glass-switch.on .gs-thumb{
+  transform:translateY(-50%) translateX(22px)}
+@media(prefers-reduced-motion:reduce){
+  .gs-track,.gs-thumb{transition:none}
+}
+@media(min-width:1024px){
+  /* شريط التنقل العلوي: سطح شفاف مموّه بحدّ فاتح ولمعة داخلية */
+  html[data-glass="on"] header.top{
+    background:color-mix(in srgb,var(--surface) 52%,transparent);
+    backdrop-filter:blur(22px) saturate(1.65);
+    -webkit-backdrop-filter:blur(22px) saturate(1.65);
+    border-bottom-color:color-mix(in srgb,var(--ink) 15%,transparent);
+    box-shadow:0 20px 44px -26px
+        color-mix(in srgb,var(--bg) 72%,transparent),
+      inset 0 1px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+  /* الشريط العائم (وحالته المطوية): زجاج من سطح السمة نفسه،
+     وأيقوناته تعود لأحبار السمة حتى تبقى مقروءة على الفاتح
+     والداكن معاً بدل الأبيض الثابت فوق الكحلي */
+  html[data-glass="on"] .dock-bar,
+  html[data-glass="on"] .dock-fab{
+    background:color-mix(in srgb,var(--elevated) 50%,transparent);
+    border-color:color-mix(in srgb,var(--ink) 20%,transparent);
+    backdrop-filter:blur(24px) saturate(1.7);
+    -webkit-backdrop-filter:blur(24px) saturate(1.7);
+    box-shadow:var(--dock-shadow),
+      inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent),
+      inset 0 -1px 0 color-mix(in srgb,var(--ink) 7%,transparent)}
+  html[data-glass="on"] .dock.dragging .dock-bar{
+    box-shadow:0 26px 54px -18px
+        color-mix(in srgb,var(--bg) 78%,transparent),
+      inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+  html[data-glass="on"] .dock-item,
+  html[data-glass="on"] .dock-ctl,
+  html[data-glass="on"] .dock-grip{
+    color:color-mix(in srgb,var(--ink) 70%,transparent)}
+  html[data-glass="on"] .dock-item:hover,
+  html[data-glass="on"] .dock-ctl:hover,
+  html[data-glass="on"] .dock-grip:hover{
+    background:color-mix(in srgb,var(--primary-soft) 70%,transparent);
+    color:var(--ink)}
+  html[data-glass="on"] .dock-item.on,
+  html[data-glass="on"] .dock-item[aria-expanded="true"]{
+    background:color-mix(in srgb,var(--primary-soft) 85%,transparent);
+    color:var(--primary-ink)}
+  html[data-glass="on"] .dock-sep{
+    background:color-mix(in srgb,var(--ink) 16%,transparent)}
+  html[data-glass="on"] .dock-fab{color:var(--primary-ink)}
+  html[data-glass="on"] .dock-fab:hover{color:var(--primary)}
+  /* بطاقات الوصول السريع في اللوحة الجانبية: صفوف زجاجية فوق
+     نقشة اللوحة، واللوحة نفسها كما هي دون أي تغيير */
+  html[data-glass="on"] .hero-side .quick>a{
+    background:color-mix(in srgb,var(--elevated) 40%,transparent);
+    border-color:color-mix(in srgb,var(--ink) 14%,transparent);
+    backdrop-filter:blur(14px) saturate(1.55);
+    -webkit-backdrop-filter:blur(14px) saturate(1.55);
+    box-shadow:inset 0 1px 0
+        color-mix(in srgb,var(--ink) 12%,transparent),
+      0 10px 24px -18px color-mix(in srgb,var(--bg) 65%,transparent);
+    transition:border-color .18s ease,transform .18s ease,
+      background-color .18s ease,box-shadow .18s ease}
+  html[data-glass="on"] .hero-side .quick>a:hover,
+  html[data-glass="on"] .hero-side .quick>a:focus-visible{
+    background:color-mix(in srgb,var(--primary-soft) 58%,transparent);
+    border-color:color-mix(in srgb,var(--primary-ink) 34%,transparent)}
+}
+/* تقليل الشفافية أو غياب التمويه الخلفي: أسطح شبه معتمة من
+   متغيرات السمة نفسها حتى لا يضعف تباين النص أبداً */
+@media(min-width:1024px) and (prefers-reduced-transparency:reduce){
+  html[data-glass="on"] header.top{
+    background:color-mix(in srgb,var(--surface) 94%,transparent);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-glass="on"] .dock-bar,
+  html[data-glass="on"] .dock-fab{
+    background:color-mix(in srgb,var(--elevated) 94%,transparent);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-glass="on"] .hero-side .quick>a{
+    background:color-mix(in srgb,var(--elevated) 88%,transparent);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(min-width:1024px) and (prefers-reduced-motion:reduce){
+  html[data-glass="on"] .hero-side .quick>a{transition:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or
+  (-webkit-backdrop-filter:blur(1px))){
+  @media(min-width:1024px){
+    html[data-glass="on"] header.top{
+      background:color-mix(in srgb,var(--surface) 94%,transparent)}
+    html[data-glass="on"] .dock-bar,
+    html[data-glass="on"] .dock-fab{
+      background:color-mix(in srgb,var(--elevated) 94%,transparent)}
+    html[data-glass="on"] .hero-side .quick>a{
+      background:color-mix(in srgb,var(--elevated) 88%,transparent)}
+  }
+}
+/* ================================================================
+   «الثيم الزجاجي» — سمة اختيارية ثامنة في استوديو المظهر،
+   زجاج مموّه حقيقي بمستوى شفافية المرجع: بقع ضوئية كبيرة
+   (أزرق وبنفسجي وموف دافئ) في خلفية الصفحة تنساب عبر
+   الأسطح الموجودة نفسها — تنقّل وبحث وبطاقات وإحصائيات
+   وعناصر عائمة وقوائم — دون أي لوح أو حاوية جديدة حول
+   الموقع ودون تغيير التخطيط أو المحتوى. الأسطح داكنة
+   شفافة بلا تشبّع أزرق، وحدودها بيضاء رفيعة شفافة،
+   ولمعتها الداخلية علوية، وظلالها واسعة ناعمة. درجات
+   اللون تُضبط في applyCustomColors وسكربت الإقلاع عبر
+   المتغيرات المركزية نفسها، وهنا الأسطح والتوهّج فقط.
+   لا تنطبق أي قاعدة إلا وdata-preset="glass" مضبوطة،
+   فاختيار أي سمة سابقة يعيد مظهرها الأصلي حرفياً.
+   علامة «نَسَق» بحرفها الذهبي والشعار الوطني وساعة دمشق
+   (وعقرب ثوانيها الأصفر) ولوحة الروزنامة الهاشمية
+   وعناصر الهوية الرسمية بألوانها الأصلية لا تُمسّ.
+   ================================================================ */
+html[data-preset="glass"]{
+  --glass-card-bg:rgba(17,21,44,.32);
+  --glass-panel-bg:rgba(15,19,42,.44);
+  --glass-float-bg:rgba(16,20,44,.40);
+  --glass-inset-bg:rgba(9,12,30,.34);
+  --glass-tile-bg:rgba(255,255,255,.05);
+  --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.06),
+    rgba(255,255,255,.015) 42%,rgba(150,140,255,.03));
+  --glass-border:rgba(255,255,255,.14);
+  --glass-border-strong:rgba(255,255,255,.20);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.17),
+    inset 0 -1px 0 rgba(255,255,255,.04);
+  --glass-shadow:0 24px 48px -24px rgba(2,4,16,.70),
+    0 6px 18px -10px rgba(2,4,16,.45);
+  --glass-blur:blur(22px) saturate(1.5);
+  --glass-blur-soft:blur(20px) saturate(1.45);
+}
+/* البقع الضوئية خلف الواجهة كلها: ثابتة مع التمرير فتنساب
+   ألوانها عبر كل سطح زجاجي يمر فوقها، كما في المرجع */
+html[data-preset="glass"] body::before{display:block;opacity:1;
+  background:
+   radial-gradient(680px 680px at 2% -10%,rgba(64,116,224,.85),
+     rgba(64,116,224,0) 68%),
+   radial-gradient(820px 620px at 92% 8%,rgba(128,92,226,.75),
+     rgba(128,92,226,0) 66%),
+   radial-gradient(720px 560px at 18% 42%,rgba(88,72,205,.62),
+     rgba(88,72,205,0) 68%),
+   radial-gradient(780px 600px at 78% 52%,rgba(176,110,158,.55),
+     rgba(176,110,158,0) 68%),
+   radial-gradient(760px 580px at 42% 78%,rgba(70,104,214,.60),
+     rgba(70,104,214,0) 68%),
+   radial-gradient(900px 700px at 6% 112%,rgba(104,64,200,.78),
+     rgba(104,64,200,0) 66%),
+   radial-gradient(760px 560px at 98% 104%,rgba(52,104,212,.65),
+     rgba(52,104,212,0) 64%),
+   linear-gradient(165deg,#0D1238,#080C26 46%,#0B1030)}
+html[data-preset="glass"] body::after{opacity:.04}
+/* الواجهة الرئيسية شفافة تقريباً: البقع تظهر حول البحث
+   والإحصائيات وتنساب عبرهما، لا طبقة زرقاء فوقها */
+html[data-preset="glass"] .hero,
+html[data-preset="glass"] .home-hero{background:
+   linear-gradient(180deg,rgba(10,14,36,.16),rgba(10,14,36,0) 92%);
+  border-bottom-color:rgba(255,255,255,.08)}
+html[data-preset="glass"] .hero::before{opacity:.045}
+html[data-preset="glass"] .eyebrow{
+  background:var(--glass-tile-bg);border-color:var(--glass-border);
+  backdrop-filter:blur(12px) saturate(1.4);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4)}
+/* شريط التنقل العلوي والشريط العائم وزر الهاتف: زجاج عائم */
+html[data-preset="glass"] header.top{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-float-bg);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border-bottom:1px solid var(--glass-border);
+  box-shadow:0 18px 42px -26px rgba(2,4,16,.72),var(--glass-hi)}
+html[data-preset="glass"] .dock-bar,
+html[data-preset="glass"] .dock-fab,
+html[data-preset="glass"] .mfab{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-float-bg);
+  border-color:var(--glass-border-strong);
+  backdrop-filter:blur(24px) saturate(1.5);
+  -webkit-backdrop-filter:blur(24px) saturate(1.5);
+  box-shadow:0 26px 54px -22px rgba(2,4,16,.74),var(--glass-hi)}
+html[data-preset="glass"] .dock-item:hover,
+html[data-preset="glass"] .dock-ctl:hover,
+html[data-preset="glass"] .dock-grip:hover{
+  background:rgba(255,255,255,.07);color:var(--ink)}
+html[data-preset="glass"] .dock-item.on,
+html[data-preset="glass"] .dock-item[aria-expanded="true"]{
+  background:rgba(139,124,246,.22);color:#E3DEFF;
+  box-shadow:inset 0 0 0 1px rgba(190,180,255,.22)}
+html[data-preset="glass"] .dock-sep{background:rgba(255,255,255,.12)}
+html[data-preset="glass"] .iconbtn:hover{
+  background:rgba(255,255,255,.07);color:var(--ink)}
+html[data-preset="glass"] .installbtn{
+  background:var(--glass-tile-bg);border-color:var(--glass-border);
+  backdrop-filter:blur(12px) saturate(1.4);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4)}
+/* اللوحات والنوافذ والقوائم المنسدلة والتنبيهات: زجاج
+   أعمق قليلاً من البطاقات حتى يبقى النص مقروءاً فوق
+   أي محتوى خلفها، وبقع الخلفية تنساب عبرها مع ذلك */
+html[data-preset="glass"] .dockpanel,
+html[data-preset="glass"] .msheet,
+html[data-preset="glass"] .prefs,
+html[data-preset="glass"] .palette-box,
+html[data-preset="glass"] .install-box,
+html[data-preset="glass"] .suggest,
+html[data-preset="glass"] .sortpanel{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-panel-bg);
+  border:1px solid var(--glass-border-strong);
+  backdrop-filter:blur(26px) saturate(1.5);
+  -webkit-backdrop-filter:blur(26px) saturate(1.5);
+  box-shadow:0 34px 76px -30px rgba(2,4,16,.82),var(--glass-hi)}
+html[data-preset="glass"] .navtile:hover{background:rgba(255,255,255,.06)}
+html[data-preset="glass"] .navtile.on{
+  background:rgba(139,124,246,.20);
+  box-shadow:inset 0 0 0 1px rgba(190,180,255,.20)}
+html[data-preset="glass"] .msheet-search{
+  background-color:var(--glass-inset-bg);
+  border-color:var(--glass-border)}
+html[data-preset="glass"] .toast{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-panel-bg);
+  border-color:var(--glass-border-strong);color:var(--ink);
+  backdrop-filter:blur(20px) saturate(1.45);
+  -webkit-backdrop-filter:blur(20px) saturate(1.45);
+  box-shadow:0 26px 56px -26px rgba(2,4,16,.80),var(--glass-hi)}
+/* حجب الخلفية خلف النوافذ: تعتيم خفيف وتمويه بسيط
+   يعمّق الطبقات دون إخفاء البقع */
+html[data-preset="glass"] .prefs-scrim,
+html[data-preset="glass"] .navscrim,
+html[data-preset="glass"] .palette,
+html[data-preset="glass"] .installsheet{
+  background:rgba(4,6,20,.45);
+  backdrop-filter:blur(6px) saturate(1.3);
+  -webkit-backdrop-filter:blur(6px) saturate(1.3)}
+/* البطاقات واللوحات: تصنيفات وجهات وشخصيات وجامعات ووصول
+   سريع وملفات وقوائم وثقة ونماذج — زجاج واحد شفاف بفصل
+   بصري بالحدود والظل لا بالتعبئة المصمتة */
+html[data-preset="glass"] .card,
+html[data-preset="glass"] .catcard,
+html[data-preset="glass"] .panel,
+html[data-preset="glass"] .rows,
+html[data-preset="glass"] .listview,
+html[data-preset="glass"] .quick a,
+html[data-preset="glass"] .empty,
+html[data-preset="glass"] .success,
+html[data-preset="glass"] .skel,
+html[data-preset="glass"] .hero-side,
+html[data-preset="glass"] .profile-head,
+html[data-preset="glass"] section.blk.formwrap{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-card-bg);
+  border-color:var(--glass-border);
+  backdrop-filter:var(--glass-blur-soft);
+  -webkit-backdrop-filter:var(--glass-blur-soft);
+  box-shadow:var(--glass-shadow),var(--glass-hi)}
+/* البطاقات البارزة في الرئيسية كانت بتدرّجات مصمتة:
+   تصبح زجاجاً كغيرها مع بقاء تميّزها بالحجم والموضع */
+html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(1),
+html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(5),
+html[data-preset="glass"] .home-quick .quick>a:nth-child(1),
+html[data-preset="glass"] .home-quick .quick>a:nth-child(6),
+html[data-preset="glass"] .home-popular .grid.bento>.card:first-child,
+html[data-preset="glass"] .trust>.card:nth-child(1){
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-card-bg);
+  border-color:var(--glass-border);
+  backdrop-filter:var(--glass-blur-soft);
+  -webkit-backdrop-filter:var(--glass-blur-soft);
+  box-shadow:var(--glass-shadow),var(--glass-hi)}
+html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(n),
+html[data-preset="glass"] .catmosaic>.catcard:nth-child(n),
+html[data-preset="glass"] .grid.catgrid>.catcard:nth-child(n){
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-card-bg);
+  border-color:var(--glass-border);
+  backdrop-filter:var(--glass-blur-soft);
+  -webkit-backdrop-filter:var(--glass-blur-soft);
+  box-shadow:var(--glass-shadow),var(--glass-hi)}
+html[data-preset="glass"] .card:hover,
+html[data-preset="glass"] .quick a:hover,
+html[data-preset="glass"] .catcard:hover{
+  background-color:rgba(30,36,72,.40);
+  border-color:var(--glass-border-strong);
+  box-shadow:0 28px 56px -26px rgba(2,4,16,.78),var(--glass-hi)}
+html[data-preset="glass"] .row:hover{background:rgba(255,255,255,.05)}
+/* داخل لوحة الوصول السريع الجانبية: طبقة ثانية أخف
+   بكثير حتى لا تتضاعف العتمة فوق زجاج اللوحة */
+html[data-preset="glass"] .hero-side .quick>a,
+html[data-preset="glass"] .hero-side .quick>a:nth-child(n){
+  background-image:none;background-color:var(--glass-tile-bg);
+  border-color:rgba(255,255,255,.09);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-preset="glass"] .hero-side .quick>a:hover,
+html[data-preset="glass"] .hero-side .quick>a:focus-visible{
+  background-color:rgba(255,255,255,.085);
+  border-color:rgba(255,255,255,.16)}
+html[data-preset="glass"] .hero-side .trust>.card,
+html[data-preset="glass"] .hero-side .trust>.card:nth-child(n){
+  background-image:none;background-color:transparent;
+  border-color:transparent;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:none}
+/* البحث والفلاتر وعناصر التحكم: غائرة أغمق قليلاً
+   كعناصر المرجع الصغيرة، وشفافة مع ذلك */
+html[data-preset="glass"] .bigsearch .box,
+html[data-preset="glass"] .toolbar .field,
+html[data-preset="glass"] .searchpill,
+html[data-preset="glass"] .sortbtn{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-inset-bg);
+  border-color:var(--glass-border);
+  backdrop-filter:blur(18px) saturate(1.45);
+  -webkit-backdrop-filter:blur(18px) saturate(1.45);
+  box-shadow:0 18px 42px -24px rgba(2,4,16,.72),var(--glass-hi)}
+html[data-preset="glass"] .bigsearch .box:focus-within,
+html[data-preset="glass"] .toolbar .field:focus-within{
+  border-color:rgba(255,255,255,.34);
+  box-shadow:0 0 0 3px rgba(165,176,255,.24),
+    0 18px 42px -24px rgba(2,4,16,.72),var(--glass-hi)}
+html[data-preset="glass"] .bigsearch kbd,
+html[data-preset="glass"] .searchpill kbd{
+  background:rgba(255,255,255,.07);
+  border-color:rgba(255,255,255,.14);color:var(--muted)}
+html[data-preset="glass"] .chip:not(.on),
+html[data-preset="glass"] .seg,
+html[data-preset="glass"] .pref-seg,
+html[data-preset="glass"] .btn-ghost,
+html[data-preset="glass"] .btn-secondary,
+html[data-preset="glass"] .hero-browse{
+  background-image:var(--glass-sheen);
+  background-color:rgba(20,25,52,.32);
+  border-color:var(--glass-border);
+  backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-preset="glass"] .chip:not(.on):hover,
+html[data-preset="glass"] .btn-ghost:hover,
+html[data-preset="glass"] .hero-browse:hover{
+  background-color:rgba(30,36,70,.40);
+  border-color:var(--glass-border-strong)}
+html[data-preset="glass"] .seg button.on,
+html[data-preset="glass"] .seg button[aria-pressed="true"],
+html[data-preset="glass"] .pref-seg button.on,
+html[data-preset="glass"] .pref-seg button[aria-pressed="true"]{
+  background:rgba(139,124,246,.24);color:#E3DEFF;
+  box-shadow:inset 0 0 0 1px rgba(190,180,255,.20)}
+html[data-preset="glass"] .chip.on{
+  background:rgba(124,108,240,.36);
+  border-color:rgba(200,192,255,.42);color:#fff;
+  backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+html[data-preset="glass"] .btn-primary{
+  background:linear-gradient(135deg,#6D63E8,#7C5CFC 58%,#5B54D6);
+  box-shadow:0 14px 30px -16px rgba(109,99,232,.55),
+    inset 0 1px 0 rgba(255,255,255,.28)}
+html[data-preset="glass"] .theme-preset,
+html[data-preset="glass"] .pref-font-opt{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-tile-bg);
+  border-color:var(--glass-border)}
+html[data-preset="glass"] .theme-preset.on,
+html[data-preset="glass"] .pref-font-opt.on{
+  background-color:rgba(139,124,246,.18);
+  border-color:rgba(190,180,255,.42)}
+html[data-preset="glass"] .prefs select,
+html[data-preset="glass"] .pref-colorfield input,
+html[data-preset="glass"] .sortpanel select,
+html[data-preset="glass"] .uni-select,
+html[data-preset="glass"] .frow input,
+html[data-preset="glass"] .frow select,
+html[data-preset="glass"] .frow textarea{
+  background-color:var(--glass-inset-bg);
+  border-color:var(--glass-border);color:var(--ink)}
+html[data-preset="glass"] .gs-track{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.14)}
+/* الأيقونات والشارات: بلاطات بيضاء خفيفة فوق الزجاج */
+html[data-preset="glass"] .avatar{
+  background-image:linear-gradient(155deg,rgba(255,255,255,.10),
+    rgba(255,255,255,.03));
+  background-color:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.13);
+  color:var(--primary-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(1) .avatar,
+html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(5) .avatar,
+html[data-preset="glass"] .home-quick .quick>a:nth-child(1) .avatar,
+html[data-preset="glass"] .home-quick .quick>a:nth-child(6) .avatar,
+html[data-preset="glass"] .home-popular .grid.bento>.card:first-child .avatar,
+html[data-preset="glass"] .trust>.card:nth-child(1) .avatar{
+  background-image:linear-gradient(155deg,rgba(255,255,255,.10),
+    rgba(255,255,255,.03));
+  background-color:rgba(255,255,255,.05);
+  border-color:rgba(255,255,255,.13);color:#fff}
+html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(n) .avatar,
+html[data-preset="glass"] .catmosaic>.catcard:nth-child(n) .avatar{
+  background-image:linear-gradient(155deg,rgba(255,255,255,.10),
+    rgba(255,255,255,.03));
+  background-color:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.13);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+html[data-preset="glass"] .badge.official{background:rgba(139,124,246,.20)}
+html[data-preset="glass"] .badge.type{background:rgba(255,255,255,.07)}
+html[data-preset="glass"] .badge.checked{background:rgba(63,200,180,.14)}
+html[data-preset="glass"] .badge.pending{background:rgba(228,198,106,.14)}
+html[data-preset="glass"] .socialrow a,
+html[data-preset="glass"] .socrow a{
+  background:var(--glass-tile-bg);
+  border-color:var(--glass-border)}
+html[data-preset="glass"] .skel i,
+html[data-preset="glass"] .skel-hero i{
+  background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,
+    rgba(255,255,255,.13) 50%,rgba(255,255,255,.06) 75%);
+  background-size:220% 100%}
+/* الإحصائيات: لوحة زجاجية واحدة شفافة في هذه السمة
+   وحدها، وخلاياها بلا تعبئة حتى تنساب البقع عبرها */
+html[data-preset="glass"] .stats,
+html[data-preset="glass"] #homeContent>.home-stats{
+  background-image:var(--glass-sheen);
+  background-color:var(--glass-card-bg);
+  border:1px solid var(--glass-border);border-radius:20px;
+  backdrop-filter:var(--glass-blur-soft);
+  -webkit-backdrop-filter:var(--glass-blur-soft);
+  box-shadow:var(--glass-shadow),var(--glass-hi);
+  overflow:hidden}
+html[data-preset="glass"] .stats .stat,
+html[data-preset="glass"] #homeContent>.home-stats .stat{
+  background:transparent;
+  backdrop-filter:none;-webkit-backdrop-filter:none}
+/* بطاقة الدعوة والتذييل */
+html[data-preset="glass"] .home-cta,
+html[data-preset="glass"] .cta{
+  background-image:linear-gradient(135deg,rgba(109,99,232,.22),
+    rgba(124,92,252,.16) 58%,rgba(74,124,214,.14)),
+    var(--glass-sheen);
+  background-color:var(--glass-card-bg);
+  border:1px solid var(--glass-border-strong);
+  backdrop-filter:var(--glass-blur-soft);
+  -webkit-backdrop-filter:var(--glass-blur-soft);
+  box-shadow:var(--glass-shadow),var(--glass-hi)}
+html[data-preset="glass"] footer{
+  background-image:var(--glass-sheen);
+  background-color:rgba(12,16,38,.36);
+  border-top:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4)}
+/* علامات العناوين والتحديد وخط الانترو بلغة السمة */
+html[data-preset="glass"] .sec-head h2::before,
+html[data-preset="glass"] .prose h2::before,
+html[data-preset="glass"] .foot h4::before{
+  background:linear-gradient(180deg,#A9B6E8,#8B7CF6);
+  box-shadow:none}
+html[data-preset="glass"] ::selection{background:#6D63E8;color:#fff}
+html[data-preset="glass"] .intro-line{
+  background:linear-gradient(to left,#6D63E8,#C9CFFF,#8B7CF6)}
+/* معاينة «الثيم الزجاجي» في الاستوديو: بقعها نفسها مصغرة،
+   وهي القاعدة الوحيدة هنا خارج نطاق السمة لأنها تعريف بها */
+.theme-preset[data-preset="7"] .tp-pv{
+  background:
+   radial-gradient(60px 30px at 82% 0%,rgba(168,85,247,.70),transparent 70%),
+   radial-gradient(56px 28px at 8% 100%,rgba(74,124,214,.70),transparent 70%),
+   linear-gradient(120deg,#070B22,#1E2752)}
+/* الهاتف والتابلت: الشفافية نفسها تقريباً وتمويه أخف
+   قليلاً للأداء، والتخطيطات وأهداف اللمس كما هي */
+@media(max-width:1023px){
+  html[data-preset="glass"]{
+    --glass-card-bg:rgba(17,21,44,.34);
+    --glass-panel-bg:rgba(15,19,42,.46);
+    --glass-float-bg:rgba(16,20,44,.42);
+    --glass-inset-bg:rgba(9,12,30,.36);
+    --glass-blur:blur(18px) saturate(1.45);
+    --glass-blur-soft:blur(16px) saturate(1.4)}
+  html[data-preset="glass"] body::before{
+    background:
+     radial-gradient(460px 460px at 0% -4%,rgba(64,116,224,.88),
+       rgba(64,116,224,0) 68%),
+     radial-gradient(480px 440px at 102% 16%,rgba(132,92,228,.80),
+       rgba(132,92,228,0) 66%),
+     radial-gradient(460px 430px at 6% 40%,rgba(96,70,208,.72),
+       rgba(96,70,208,0) 68%),
+     radial-gradient(470px 440px at 96% 58%,rgba(182,110,160,.62),
+       rgba(182,110,160,0) 68%),
+     radial-gradient(480px 450px at 2% 80%,rgba(60,108,218,.74),
+       rgba(60,108,218,0) 68%),
+     radial-gradient(520px 480px at 88% 104%,rgba(108,64,202,.82),
+       rgba(108,64,202,0) 66%),
+     linear-gradient(165deg,#0D1238,#080C26 46%,#0B1030)}
+  html[data-preset="glass"] .msheet,
+  html[data-preset="glass"] .prefs,
+  html[data-preset="glass"] .palette-box,
+  html[data-preset="glass"] .suggest,
+  html[data-preset="glass"] .install-box{
+    backdrop-filter:blur(20px) saturate(1.45);
+    -webkit-backdrop-filter:blur(20px) saturate(1.45)}
+  html[data-preset="glass"] .mfab{
+    backdrop-filter:blur(18px) saturate(1.45);
+    -webkit-backdrop-filter:blur(18px) saturate(1.45)}
+  html[data-preset="glass"] #homeContent>.home-stats{border-radius:18px}
+}
+@media(max-width:680px){
+  html[data-preset="glass"]{--glass-card-bg:rgba(17,21,44,.34)}
+  html[data-preset="glass"] .chip:not(.on),
+  html[data-preset="glass"] .seg,
+  html[data-preset="glass"] .pref-seg{
+    backdrop-filter:blur(12px) saturate(1.35);
+    -webkit-backdrop-filter:blur(12px) saturate(1.35)}
+}
+/* ================================================================
+   صقل الثيم الزجاجي على الهاتف والتابلت فقط (≤1023px):
+   سطح المكتب المعتمد (≥1024px) خارج هذه الطبقة تماماً ولا
+   تتغيّر منه أي قاعدة، وبقية السمات لا تُمسّ لأن كل قاعدة هنا
+   مشروطة بـdata-preset="glass" وبوسائط الهاتف معاً. الهوية
+   نفسها: كحلي عميق وبنفسجي غامق، إضاءة بنفسجية ووردية خفيفة
+   تنساب عبر أسطح شفافة موحّدة بتمويه حقيقي وحدود رقيقة
+   وظلال طبقيّة ناعمة — مع بطاقات أرحب، ونص أوضح تبايناً،
+   وأهداف لمس لا تقل عن 44px. علامة «نَسَق» بحرفها الذهبي
+   والشعار الوطني وعقارب ساعة دمشق ولوحة الروزنامة الهاشمية
+   بألوانها الأصلية لا تُمسّ؛ الزجاج على حاوياتها فقط.
+   ================================================================ */
+@media(max-width:1023px){
+  html[data-preset="glass"]{
+    --glass-card-bg:rgba(17,21,44,.30);
+    --glass-panel-bg:rgba(15,19,42,.48);
+    --glass-float-bg:rgba(16,20,44,.44);
+    --glass-inset-bg:rgba(9,12,30,.38);
+    --glass-border:rgba(255,255,255,.15);
+    --glass-border-strong:rgba(255,255,255,.22);
+    --glass-shadow:0 20px 42px -22px rgba(2,4,16,.72),
+      0 5px 16px -9px rgba(2,4,16,.48);
+    --glass-blur:blur(20px) saturate(1.5);
+    --glass-blur-soft:blur(18px) saturate(1.45)}
+  html[data-preset="glass"] body{-webkit-tap-highlight-color:transparent}
+  /* الإضاءة المحيطية بمقاس الشاشة الصغيرة: بنفسجي أعلى
+     الشاشة ووردي خفيف في وسطها ينساب عبر البطاقات */
+  html[data-preset="glass"] body::before{
+    background:
+     radial-gradient(440px 440px at 0% -4%,rgba(64,116,224,.88),
+       rgba(64,116,224,0) 68%),
+     radial-gradient(460px 420px at 104% 14%,rgba(132,92,228,.82),
+       rgba(132,92,228,0) 66%),
+     radial-gradient(440px 410px at 4% 40%,rgba(96,70,208,.72),
+       rgba(96,70,208,0) 68%),
+     radial-gradient(450px 420px at 98% 58%,rgba(182,110,160,.66),
+       rgba(182,110,160,0) 68%),
+     radial-gradient(420px 400px at 8% 72%,rgba(176,110,158,.36),
+       rgba(176,110,158,0) 68%),
+     radial-gradient(460px 430px at 0% 88%,rgba(60,108,218,.72),
+       rgba(60,108,218,0) 68%),
+     radial-gradient(500px 460px at 92% 106%,rgba(108,64,202,.82),
+       rgba(108,64,202,0) 66%),
+     linear-gradient(165deg,#0D1238,#080C26 46%,#0B1030)}
+  /* الترويسة وأزرارها: زجاج عائم وأهداف لمس كاملة */
+  html[data-preset="glass"] header.top{
+    box-shadow:0 16px 38px -24px rgba(2,4,16,.72),var(--glass-hi)}
+  html[data-preset="glass"] header.top .iconbtn,
+  html[data-preset="glass"] .prefs-head .iconbtn,
+  html[data-preset="glass"] .install-head .iconbtn,
+  html[data-preset="glass"] .msheet-head .iconbtn{
+    width:44px;height:44px;border-radius:13px}
+  html[data-preset="glass"] header.top .iconbtn:active{
+    background:rgba(255,255,255,.09)}
+  /* بلاطة ساعة دمشق: الحاوية زجاج غائر كالبحث بجانبها،
+     والعقارب والوجه بألوانهما الأصلية دون أي تغيير */
+  html[data-preset="glass"] .damascus-clock{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-inset-bg);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(1.45);
+    -webkit-backdrop-filter:blur(18px) saturate(1.45);
+    box-shadow:0 18px 42px -24px rgba(2,4,16,.72),var(--glass-hi)}
+  /* الإحصائيات: لوحة واحدة، فواصل شعرية شفافة، وأرقام أوضح */
+  html[data-preset="glass"] #homeContent>.home-stats,
+  html[data-preset="glass"] .stats{border-radius:20px}
+  html[data-preset="glass"] #homeContent>.home-stats .stat+.stat{
+    border-inline-start-color:rgba(255,255,255,.09)}
+  html[data-preset="glass"] #homeContent>.home-stats .stat b,
+  html[data-preset="glass"] .stats .stat b{color:#DDE4FF}
+  html[data-preset="glass"] #homeContent>.home-stats .stat span,
+  html[data-preset="glass"] .stats .stat span{color:#C6CEE9}
+  /* البطاقات: نسب أرحب وزوايا موحّدة وتباين نص أعلى قليلاً،
+     والشفافية واحدة على كل بطاقة بما فيها البارزة */
+  html[data-preset="glass"] .card,
+  html[data-preset="glass"] .catcard,
+  html[data-preset="glass"] .quick a,
+  html[data-preset="glass"] .panel,
+  html[data-preset="glass"] .rows,
+  html[data-preset="glass"] .listview,
+  html[data-preset="glass"] .empty,
+  html[data-preset="glass"] .success,
+  html[data-preset="glass"] section.blk.formwrap{border-radius:20px}
+  html[data-preset="glass"] .card .desc,
+  html[data-preset="glass"] .catcard .desc,
+  html[data-preset="glass"] .row small,
+  html[data-preset="glass"] .sec-head p,
+  html[data-preset="glass"] .hero-tag{color:#C6CEE9}
+  html[data-preset="glass"] .card:active,
+  html[data-preset="glass"] .catcard:active,
+  html[data-preset="glass"] .quick a:active{
+    background-color:rgba(38,45,86,.42);
+    border-color:var(--glass-border-strong)}
+  html[data-preset="glass"] .card:focus-visible,
+  html[data-preset="glass"] .catcard:focus-visible,
+  html[data-preset="glass"] .quick a:focus-visible,
+  html[data-preset="glass"] .mfab:focus-visible{
+    outline:2px solid rgba(190,180,255,.75);outline-offset:2px}
+  /* صفوف القوائم داخل لوحتها الزجاجية: بلا طبقة ثانية */
+  html[data-preset="glass"] .listview.catlist>.catcard{
+    background-image:none;background-color:transparent;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    box-shadow:none;border-radius:0;
+    border-bottom:1px solid rgba(255,255,255,.08)}
+  html[data-preset="glass"] .listview.catlist>.catcard:last-child{
+    border-bottom:0}
+  html[data-preset="glass"] .row{border-bottom-color:rgba(255,255,255,.08)}
+  html[data-preset="glass"] .row:active{background:rgba(255,255,255,.06)}
+  /* عناصر التحكم: أهداف لمس 44px على الأقل بلا ازدحام */
+  html[data-preset="glass"] .chip{min-height:44px;padding-inline:15px}
+  html[data-preset="glass"] .seg{border-radius:14px;padding:3px}
+  html[data-preset="glass"] .seg button{
+    width:44px;height:44px;min-height:44px;border-radius:11px}
+  html[data-preset="glass"] .pref-seg button{min-height:44px}
+  html[data-preset="glass"] .btn{min-height:48px}
+  html[data-preset="glass"] .btn-sm{min-height:44px}
+  html[data-preset="glass"] .mini{
+    width:44px;height:44px;min-height:44px;margin-block:-7px}
+  html[data-preset="glass"] .sec-head .more,
+  html[data-preset="glass"] .visit,
+  html[data-preset="glass"] .crumbs a{min-height:44px;padding-inline:6px}
+  html[data-preset="glass"] .foot a{min-height:44px}
+  html[data-preset="glass"] .socialrow a{min-height:44px}
+  html[data-preset="glass"] .toolbar .field{height:52px;border-radius:15px}
+  html[data-preset="glass"] .sortbtn{
+    height:52px;min-height:52px;border-radius:15px}
+  html[data-preset="glass"] .uni-select,
+  html[data-preset="glass"] .sortpanel select,
+  html[data-preset="glass"] .prefs select,
+  html[data-preset="glass"] .frow input,
+  html[data-preset="glass"] .frow select{
+    height:52px;min-height:52px;border-radius:14px}
+  html[data-preset="glass"] .frow textarea{border-radius:14px}
+  html[data-preset="glass"] .roz-field select,
+  html[data-preset="glass"] .roz-field input{
+    background-color:var(--glass-inset-bg);
+    border-color:var(--glass-border);color:var(--ink);
+    min-height:48px;border-radius:14px}
+  /* الزر العائم وقائمة التنقل: زجاج أعمق وبلاطات شفافة */
+  html[data-preset="glass"] .mfab{width:50px;height:50px}
+  html[data-preset="glass"] .mfab.discreet{opacity:.7;transform:scale(.92)}
+  html[data-preset="glass"] .mfab.discreet:active{transform:scale(.88)}
+  html[data-preset="glass"] .msheet{border-radius:28px}
+  html[data-preset="glass"] .msheet-grab span{
+    background:rgba(255,255,255,.30)}
+  html[data-preset="glass"] .msheet-body{padding:4px 16px 18px}
+  html[data-preset="glass"] .msheet-search{
+    background-image:var(--glass-sheen);
+    min-height:52px;border-radius:16px;padding-inline:16px}
+  html[data-preset="glass"] .msheet .navtiles{gap:9px}
+  html[data-preset="glass"] .msheet .navtile{
+    min-height:58px;padding:10px 12px;border-radius:16px;
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,255,255,.10)}
+  html[data-preset="glass"] .msheet .navtile:active{
+    background:rgba(255,255,255,.09)}
+  html[data-preset="glass"] .msheet .navtile.on{
+    background:rgba(139,124,246,.22);
+    border-color:rgba(190,180,255,.28)}
+  html[data-preset="glass"] .msheet .navtile-ic{
+    width:38px;height:38px;border-radius:12px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.11);color:#DDE4FF}
+  html[data-preset="glass"] .msheet .navtile small{color:#B9C3E4}
+  /* النوافذ والاقتراحات: زوايا أرحب وصفوف لمس مريحة */
+  html[data-preset="glass"] .prefs,
+  html[data-preset="glass"] .palette-box,
+  html[data-preset="glass"] .install-box,
+  html[data-preset="glass"] .suggest,
+  html[data-preset="glass"] .sortpanel{border-radius:22px}
+  html[data-preset="glass"] .suggest a,
+  html[data-preset="glass"] .suggest button.sg{min-height:56px}
+  html[data-preset="glass"] .suggest a:active,
+  html[data-preset="glass"] .suggest button.sg:active{
+    background:rgba(139,124,246,.18)}
+}
+@media(max-width:680px){
+  html[data-preset="glass"]{--glass-card-bg:rgba(17,21,44,.30)}
+  /* إيقاع الهاتف: مسافات أرحب قليلاً بين الأقسام والشبكات */
+  html[data-preset="glass"] section.blk{padding-top:30px}
+  html[data-preset="glass"] .sec-head{margin-bottom:16px}
+  html[data-preset="glass"] .grid{gap:13px}
+  html[data-preset="glass"] .card,
+  html[data-preset="glass"] .catcard,
+  html[data-preset="glass"] .panel,
+  html[data-preset="glass"] .rows,
+  html[data-preset="glass"] .listview{border-radius:18px}
+  html[data-preset="glass"] .card{padding:18px}
+  html[data-preset="glass"] .panel,
+  html[data-preset="glass"] section.blk.formwrap{padding:20px 18px}
+  html[data-preset="glass"] .trust .card{padding:20px 18px}
+  html[data-preset="glass"] .row{
+    padding:14px 16px;min-height:72px;gap:12px}
+  html[data-preset="glass"] .listview.catlist>.catcard{
+    padding:15px 16px;min-height:72px}
+  /* البحث والساعة وزر التصفح: ارتفاع لمس كامل وصف متناسق */
+  html[data-preset="glass"] .home-hero .bigsearch .box{
+    border-radius:18px;padding-block:4px}
+  html[data-preset="glass"] .home-hero .bigsearch input{height:44px}
+  html[data-preset="glass"] .home-hero .bigsearch .hero-go{
+    width:44px;height:44px;min-height:44px;border-radius:14px}
+  html[data-preset="glass"] .damascus-clock{
+    border-radius:18px;padding:7px 10px}
+  html[data-preset="glass"] .hero-browse{
+    min-height:44px;padding:10px 20px}
+  /* الإحصائيات ٢×٢: خلايا أرحب وفاصل أفقي شعري */
+  html[data-preset="glass"] #homeContent>.home-stats{border-radius:18px}
+  html[data-preset="glass"] #homeContent>.home-stats .stat{
+    padding:18px 10px 16px}
+  html[data-preset="glass"] #homeContent>.home-stats .stat:nth-child(n+3){
+    border-top-color:rgba(255,255,255,.09)}
+  /* التصنيفات: عمودان ببطاقات أرحب وعناوين أوضح،
+     والشفافية موحّدة فلا بطاقة أفتح من أخواتها */
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic{gap:12px}
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard{
+    padding:16px 15px;min-height:168px;border-radius:18px;gap:10px}
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard h3{
+    font-size:15px;line-height:1.6}
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard .desc{
+    font-size:13px;line-height:1.75;min-height:3.5em}
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard .cnt{
+    border-top-color:rgba(255,255,255,.10);padding-top:11px}
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard .cnt b{
+    color:#DDE4FF}
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(1),
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(6){
+    padding:18px;min-height:108px;gap:14px}
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(1) .cnt,
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(6) .cnt{
+    border-inline-start-color:rgba(255,255,255,.10)}
+  /* الوصول السريع: بلاطات أرحب بنفس الشفافية الموحّدة */
+  html[data-preset="glass"] .quick{gap:11px}
+  html[data-preset="glass"] .quick a,
+  html[data-preset="glass"] .home-quick .quick:not(.aslist)>a,
+  html[data-preset="glass"] .quick.aslist a{
+    min-height:68px;padding:12px 14px;gap:11px;border-radius:18px}
+  html[data-preset="glass"] .home-quick .quick>a:nth-child(1),
+  html[data-preset="glass"] .home-quick .quick>a:nth-child(6){
+    min-height:78px;padding:14px 16px}
+  html[data-preset="glass"] .quick .qname{font-size:14.5px}
+  /* الزر العائم على الهاتف: حضور واضح دون حجب المحتوى */
+  html[data-preset="glass"] .mfab{width:48px;height:48px}
+  html[data-preset="glass"] .msheet-body{padding-inline:14px}
+  html[data-preset="glass"] .msheet .navtile{min-height:56px}
+}
+/* ================================================================
+   معيار بطاقة الجهة على الهاتف والتابلت فقط (≤1023px):
+   كل أسطح الثيم الزجاجي على الموبايل تُوحَّد على مظهر بطاقتي
+   «منظومة الإسعاف — 110» و«وزارة الصحة» كما في لقطة المستخدم:
+   كحلي عميق يميل إلى بنفسجي غامق، توهّج بنفسجي ووردي خفيف
+   ينساب عبر زجاج شفاف بتمويه حقيقي، حدّ فاتح رقيق، ظل ناعم،
+   أيقونة في مربع بنفسجي شفاف، شريحة تصنيف رمادية-بنفسجية،
+   عنوان أبيض عريض ووصف لافندر فاتح وشارات حالة ملوّنة.
+   لا قاعدة هنا تتجاوز 1023px فلا يُمسّ سطح المكتب المعتمد،
+   وكلها مشروطة بـdata-preset="glass" فبقية السمات كما هي.
+   علامة «نَسَق» بحرفها الذهبي والشعار الوطني وعقارب ساعة
+   دمشق ولوحة الروزنامة الهاشمية بألوانها الأصلية لا تُمسّ.
+   ================================================================ */
+@media(max-width:1023px){
+  html[data-preset="glass"]{
+    --glass-card-bg:rgba(18,22,52,.40);
+    --glass-panel-bg:rgba(16,20,48,.54);
+    --glass-float-bg:rgba(17,21,50,.48);
+    --glass-inset-bg:rgba(11,14,38,.46);
+    --glass-tile-bg:rgba(255,255,255,.055);
+    --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.05),
+      rgba(255,255,255,.012) 42%,rgba(150,140,255,.035));
+    --glass-border:rgba(255,255,255,.15);
+    --glass-border-strong:rgba(255,255,255,.22);
+    --glass-blur:blur(20px) saturate(1.38);
+    --glass-blur-soft:blur(18px) saturate(1.35)}
+  /* الإضاءة المحيطية أهدأ وأعمق: بنفسجي واضح ووردي خفيف
+     فقط، بلا غسلة موف تغطي الصفحة، فتبقى البطاقات كحلية */
+  html[data-preset="glass"] body::before{
+    background:
+     radial-gradient(440px 440px at 0% -4%,rgba(64,116,224,.70),
+       rgba(64,116,224,0) 68%),
+     radial-gradient(460px 420px at 104% 14%,rgba(132,92,228,.64),
+       rgba(132,92,228,0) 66%),
+     radial-gradient(440px 410px at 4% 40%,rgba(96,70,208,.56),
+       rgba(96,70,208,0) 68%),
+     radial-gradient(450px 420px at 98% 58%,rgba(182,110,160,.40),
+       rgba(182,110,160,0) 68%),
+     radial-gradient(420px 400px at 8% 72%,rgba(176,110,158,.26),
+       rgba(176,110,158,0) 68%),
+     radial-gradient(460px 430px at 0% 88%,rgba(60,108,218,.58),
+       rgba(60,108,218,0) 68%),
+     radial-gradient(500px 460px at 92% 106%,rgba(108,64,202,.66),
+       rgba(108,64,202,0) 66%),
+     linear-gradient(165deg,#0C1134,#070B24 46%,#0E1032)}
+  /* كل البطاقات واللوحات بدرجة الشفافية والحدّ والظل نفسها:
+     جهات وتصنيفات ووصول سريع وشخصيات وجامعات ومواقع
+     وإحصائيات ولوحات تفاصيل وبطاقة دعوة وحالات فارغة */
+  html[data-preset="glass"] .card,
+  html[data-preset="glass"] .catcard,
+  html[data-preset="glass"] .quick a,
+  html[data-preset="glass"] .panel,
+  html[data-preset="glass"] .rows,
+  html[data-preset="glass"] .listview,
+  html[data-preset="glass"] .empty,
+  html[data-preset="glass"] .success,
+  html[data-preset="glass"] .skel,
+  html[data-preset="glass"] .profile-head,
+  html[data-preset="glass"] .uni-banner,
+  html[data-preset="glass"] .roz-heritage,
+  html[data-preset="glass"] section.blk.formwrap,
+  html[data-preset="glass"] .stats,
+  html[data-preset="glass"] #homeContent>.home-stats,
+  html[data-preset="glass"] .home-cta,
+  html[data-preset="glass"] .cta{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-card-bg);
+    border-color:var(--glass-border);
+    backdrop-filter:var(--glass-blur-soft);
+    -webkit-backdrop-filter:var(--glass-blur-soft);
+    box-shadow:var(--glass-shadow),var(--glass-hi)}
+  html[data-preset="glass"] .card:active,
+  html[data-preset="glass"] .catcard:active,
+  html[data-preset="glass"] .quick a:active{
+    background-color:rgba(34,40,82,.46);
+    border-color:var(--glass-border-strong)}
+  /* الترويسة والزر العائم: الزجاج العائم نفسه */
+  html[data-preset="glass"] header.top,
+  html[data-preset="glass"] .mfab{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-float-bg);
+    border-color:var(--glass-border-strong);
+    backdrop-filter:var(--glass-blur);
+    -webkit-backdrop-filter:var(--glass-blur);
+    box-shadow:0 22px 48px -24px rgba(2,4,16,.74),var(--glass-hi)}
+  /* القوائم والنوافذ والاستوديو والإعدادات والاقتراحات:
+     لوح أعمق قليلاً للقراءة، باللون والحدّ والظل أنفسهم */
+  html[data-preset="glass"] .msheet,
+  html[data-preset="glass"] .prefs,
+  html[data-preset="glass"] .palette-box,
+  html[data-preset="glass"] .install-box,
+  html[data-preset="glass"] .suggest,
+  html[data-preset="glass"] .sortpanel,
+  html[data-preset="glass"] .toast{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-panel-bg);
+    border:1px solid var(--glass-border-strong);
+    backdrop-filter:blur(22px) saturate(1.38);
+    -webkit-backdrop-filter:blur(22px) saturate(1.38);
+    box-shadow:0 32px 72px -30px rgba(2,4,16,.82),var(--glass-hi)}
+  /* البحث والساعة والحقول: زجاج غائر أغمق درجة واحدة */
+  html[data-preset="glass"] .bigsearch .box,
+  html[data-preset="glass"] .toolbar .field,
+  html[data-preset="glass"] .searchpill,
+  html[data-preset="glass"] .sortbtn,
+  html[data-preset="glass"] .damascus-clock,
+  html[data-preset="glass"] .msheet-search,
+  html[data-preset="glass"] .prefs select,
+  html[data-preset="glass"] .pref-colorfield input,
+  html[data-preset="glass"] .palette-box input,
+  html[data-preset="glass"] .sortpanel select,
+  html[data-preset="glass"] .uni-select,
+  html[data-preset="glass"] .frow input,
+  html[data-preset="glass"] .frow select,
+  html[data-preset="glass"] .frow textarea,
+  html[data-preset="glass"] .roz-field select,
+  html[data-preset="glass"] .roz-field input{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-inset-bg);
+    border-color:var(--glass-border);color:var(--ink);
+    backdrop-filter:var(--glass-blur-soft);
+    -webkit-backdrop-filter:var(--glass-blur-soft);
+    box-shadow:0 18px 42px -24px rgba(2,4,16,.72),var(--glass-hi)}
+  /* الشرائح والفلاتر والأزرار الثانوية وبلاطات التنقل
+     ومعاينات السمات: بلاطة شفافة واحدة فوق الزجاج */
+  html[data-preset="glass"] .chip:not(.on),
+  html[data-preset="glass"] .seg,
+  html[data-preset="glass"] .pref-seg,
+  html[data-preset="glass"] .btn-ghost,
+  html[data-preset="glass"] .btn-secondary,
+  html[data-preset="glass"] .btn-soft,
+  html[data-preset="glass"] .hero-browse,
+  html[data-preset="glass"] .eyebrow,
+  html[data-preset="glass"] .socialrow a,
+  html[data-preset="glass"] .socrow a,
+  html[data-preset="glass"] .msheet .navtile,
+  html[data-preset="glass"] .theme-preset,
+  html[data-preset="glass"] .pref-font-opt,
+  html[data-preset="glass"] .installbtn{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-tile-bg);
+    border-color:var(--glass-border);color:var(--ink);
+    backdrop-filter:blur(12px) saturate(1.32);
+    -webkit-backdrop-filter:blur(12px) saturate(1.32)}
+  html[data-preset="glass"] .chip.on,
+  html[data-preset="glass"] .uni-tools .chip.on,
+  html[data-preset="glass"] .seg button.on,
+  html[data-preset="glass"] .seg button[aria-pressed="true"],
+  html[data-preset="glass"] .pref-seg button.on,
+  html[data-preset="glass"] .pref-seg button[aria-pressed="true"],
+  html[data-preset="glass"] .msheet .navtile.on,
+  html[data-preset="glass"] .theme-preset.on,
+  html[data-preset="glass"] .pref-font-opt.on{
+    background-image:var(--glass-sheen);
+    background-color:rgba(124,108,240,.34);
+    border-color:rgba(200,192,255,.42);color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  html[data-preset="glass"] .msheet .navtile:active,
+  html[data-preset="glass"] .chip:not(.on):active,
+  html[data-preset="glass"] .btn-ghost:active,
+  html[data-preset="glass"] .hero-browse:active{
+    background-color:rgba(124,108,240,.20);
+    border-color:rgba(200,192,255,.34)}
+  /* الأيقونة في مربع بنفسجي شفاف كما في بطاقة المرجع،
+     على بطاقات الجهات والتصنيفات والوصول السريع والشخصيات
+     وبلاطات قائمة التنقل سواء */
+  html[data-preset="glass"] .avatar,
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(n) .avatar,
+  html[data-preset="glass"] .catmosaic>.catcard:nth-child(n) .avatar,
+  html[data-preset="glass"] .home-quick .quick>a:nth-child(n) .avatar,
+  html[data-preset="glass"] .home-popular .grid.bento>.card:nth-child(n) .avatar,
+  html[data-preset="glass"] .trust>.card:nth-child(n) .avatar,
+  html[data-preset="glass"] .msheet .navtile-ic{
+    background-image:linear-gradient(155deg,rgba(255,255,255,.12),
+      rgba(255,255,255,.03));
+    background-color:rgba(124,108,240,.20);
+    border:1px solid rgba(190,180,255,.30);
+    color:#E6E1FF;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  /* شريحة التصنيف وشارات الحالة كما في المرجع تماماً */
+  html[data-preset="glass"] .badge{border-radius:999px}
+  html[data-preset="glass"] .badge.type,
+  html[data-preset="glass"] .badge.priv{
+    background:rgba(255,255,255,.08);color:#C9CFEA;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+  html[data-preset="glass"] .badge.official,
+  html[data-preset="glass"] .badge.pub{
+    background:rgba(124,108,240,.26);color:#D9D2FF;
+    box-shadow:inset 0 0 0 1px rgba(190,180,255,.30)}
+  html[data-preset="glass"] .badge.checked{
+    background:rgba(45,190,170,.16);color:#6FE3D2;
+    box-shadow:inset 0 0 0 1px rgba(111,227,210,.28)}
+  html[data-preset="glass"] .badge.pending,
+  html[data-preset="glass"] .badge.downb{
+    background:rgba(228,198,106,.15);color:#EAD9AC;
+    box-shadow:inset 0 0 0 1px rgba(228,198,106,.30)}
+  /* العناوين بيضاء والوصف لافندر فاتح على كل بطاقة */
+  html[data-preset="glass"] .card h3,
+  html[data-preset="glass"] .catcard h3,
+  html[data-preset="glass"] .pcard h3,
+  html[data-preset="glass"] .quick .qname,
+  html[data-preset="glass"] .row b{color:#fff}
+  html[data-preset="glass"] .card .desc,
+  html[data-preset="glass"] .catcard .desc,
+  html[data-preset="glass"] .pcard-desc,
+  html[data-preset="glass"] .row small,
+  html[data-preset="glass"] .uni-fact,
+  html[data-preset="glass"] .pcard-facts,
+  html[data-preset="glass"] .domain,
+  html[data-preset="glass"] .sec-head p,
+  html[data-preset="glass"] .hero-tag{color:#C6CEE9}
+  html[data-preset="glass"] .mini{color:#DDE4FF}
+  html[data-preset="glass"] .visit{color:#E3DEFF}
+  /* علامة بطاقة التصنيف العلوية بلون الزجاج البنفسجي
+     بدل الذهبي، حتى لا يخرج سطح عن المعيار */
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard::before{
+    background:rgba(190,180,255,.55)}
+  /* الفواصل الداخلية شعرية شفافة موحّدة */
+  html[data-preset="glass"] .row,
+  html[data-preset="glass"] .pref-row,
+  html[data-preset="glass"] .pcard-foot,
+  html[data-preset="glass"] .card .footbar{
+    border-color:rgba(255,255,255,.09)}
+  html[data-preset="glass"] #homeContent>.home-stats .stat+.stat{
+    border-inline-start-color:rgba(255,255,255,.09)}
+  html[data-preset="glass"] #homeContent>.home-stats .stat:nth-child(n+3){
+    border-top-color:rgba(255,255,255,.09)}
+  /* التذييل بالزجاج نفسه، لا طبقة أفتح أو أغمق */
+  html[data-preset="glass"] footer{
+    background-image:var(--glass-sheen);
+    background-color:rgba(14,18,44,.44);
+    border-top:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(1.35);
+    -webkit-backdrop-filter:blur(18px) saturate(1.35)}
+  /* لوحة «حُدّثت مصادره مؤخراً» وبطاقات الجهات البارزة
+     والثقة بعد الأولى: قواعد قديمة بتدرّج معتم كانت
+     تتغلب على زجاج البطاقات فتبدو أغمق من الباقي؛
+     تُعاد إلى لون بطاقات الجهات نفسه، لوناً فقط */
+  html[data-preset="glass"] .home-updates>*:nth-child(2) .rows,
+  html[data-preset="glass"] .home-featured .grid.bento>.card:nth-child(n+2),
+  html[data-preset="glass"] .trust>.card:nth-child(n+2){
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-card-bg)}
+}
+/* ================================================================
+   استعادة مظهر الموبايل المرجعي (لقطة التصنيفات 01:53):
+   الإضاءة المحيطية البنفسجية-الوردية الأصلية وشفافية بطاقة
+   «الخدمات الإلكترونية والمعاملات» الفاتحة كما كانتا في النسخة
+   التاريخية نفسها، مع تعميم لون تلك البطاقة الشفاف على كل
+   بطاقات التصنيفات وبقية أسطح الموبايل — بلا أي تعبئة سوداء
+   أو معتمة في أي بطاقة. القيم منقولة حرفياً من تلك النسخة:
+   زجاج البطاقة rgba(17,21,44,.48) كما كان على الهاتف،
+   لمعة وحدود وتمويه وظل النسخة الأصلية، مربع أيقونة بنفسجي
+   فاتح كما في بطاقة «الخدمات»، وعلامة ذهبية أعلى البطاقة.
+   كل قاعدة هنا داخل data-preset="glass" ووسائط الهاتف
+   ≤680px فقط، فسطح المكتب المعتمد والتابلت وبقية السمات
+   والتخطيط والمحتوى كما هي تماماً.
+   ================================================================ */
+@media(max-width:680px){
+  html[data-preset="glass"]{
+    --glass-card-bg:rgba(17,21,44,.48);
+    --glass-panel-bg:rgba(15,19,42,.60);
+    --glass-float-bg:rgba(16,20,44,.54);
+    --glass-inset-bg:rgba(9,12,30,.48);
+    --glass-tile-bg:rgba(255,255,255,.045);
+    --glass-sheen:linear-gradient(155deg,rgba(255,255,255,.075),
+      rgba(255,255,255,.02) 42%,rgba(150,140,255,.035));
+    --glass-border:rgba(255,255,255,.13);
+    --glass-border-strong:rgba(255,255,255,.20);
+    --glass-shadow:0 24px 48px -24px rgba(2,4,16,.70),
+      0 6px 18px -10px rgba(2,4,16,.45);
+    --glass-blur:blur(18px) saturate(1.45);
+    --glass-blur-soft:blur(16px) saturate(1.4)}
+  /* الإضاءة المحيطية الأصلية حرفياً: أزرق أعلى الشاشة،
+     بنفسجي يمينها، وردي خفيف وسطها، بنفسجي غامق أسفلها */
+  html[data-preset="glass"] body::before{
+    background:
+     radial-gradient(440px 440px at 2% -8%,rgba(74,124,214,.72),
+       rgba(74,124,214,0) 68%),
+     radial-gradient(520px 460px at 96% 12%,rgba(122,92,214,.60),
+       rgba(122,92,214,0) 66%),
+     radial-gradient(480px 440px at 58% 54%,rgba(168,116,150,.42),
+       rgba(168,116,150,0) 68%),
+     radial-gradient(560px 500px at 8% 108%,rgba(96,64,190,.62),
+       rgba(96,64,190,0) 66%),
+     linear-gradient(165deg,#0B1030,#070B22 46%,#0A0E2A)}
+  html[data-preset="glass"] body::after{opacity:.04}
+  /* مربع الأيقونة البنفسجي الفاتح كما في بطاقة «الخدمات»
+     المرجعية، على كل البطاقات لا على واحدة منها فقط */
+  html[data-preset="glass"] .avatar,
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard:nth-child(n) .avatar,
+  html[data-preset="glass"] .catmosaic>.catcard:nth-child(n) .avatar,
+  html[data-preset="glass"] .home-quick .quick>a:nth-child(n) .avatar,
+  html[data-preset="glass"] .home-popular .grid.bento>.card:nth-child(n) .avatar,
+  html[data-preset="glass"] .trust>.card:nth-child(n) .avatar,
+  html[data-preset="glass"] .msheet .navtile-ic{
+    background-image:linear-gradient(155deg,rgba(255,255,255,.16),
+      rgba(255,255,255,.04));
+    background-color:rgba(139,124,246,.30);
+    border:1px solid rgba(255,255,255,.18);
+    color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  /* العلامة الذهبية أعلى بطاقة التصنيف كما في المرجع */
+  html[data-preset="glass"] #homeSections .home-cats .catmosaic>.catcard::before{
+    background:var(--gold-ink);opacity:.75}
+  /* التذييل بزجاج النسخة المرجعية نفسه */
+  html[data-preset="glass"] footer{
+    background-color:rgba(12,16,38,.46);
+    border-top-color:rgba(255,255,255,.10)}
+  /* صناديق معلومات التفاصيل (نوع الجهة، النطاق، حالة
+     التحقق، المصدر، التواريخ) داخل لوحتها الزجاجية:
+     كانت بلون السطح المعتم فتبدو سوداء؛ تُعاد إلى بلاطة
+     الزجاج الشفافة نفسها كبقية الأسطح الداخلية، لوناً فقط */
+  html[data-preset="glass"] .kv>div{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-tile-bg);
+    border-color:var(--glass-border)}
+  /* لوحة البحث والفرز داخل التصنيفات وكل القوائم
+     (جهات وجامعات وشخصيات): كانت بلا قاعدة زجاج فبقيت
+     بتدرّج السطح المعتم وتبدو سوداء؛ تُعاد إلى لون
+     بطاقات الجهات وشفافيتها وحدّها وظلّها أنفسهم،
+     لوناً فقط دون أي تغيير في التصميم */
+  html[data-preset="glass"] .toolbar{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-card-bg);
+    border-color:var(--glass-border);
+    backdrop-filter:var(--glass-blur-soft);
+    -webkit-backdrop-filter:var(--glass-blur-soft);
+    box-shadow:var(--glass-shadow),var(--glass-hi)}
+  /* عناصر اللوحة الداخلية وبقية حقول النماذج والقوائم
+     المنسدلة داخل لوحاتها الزجاجية، والصناديق الداخلية
+     المماثلة في بطاقات الجامعات والشخصيات: كانت بزجاج
+     غائر فوق لوحة معتمة فتبدو سوداء؛ تُعاد إلى بلاطة
+     الزجاج الشفافة نفسها كصناديق معلومات التفاصيل */
+  html[data-preset="glass"] .toolbar .field,
+  html[data-preset="glass"] .sortbtn,
+  html[data-preset="glass"] .toolbar .seg,
+  html[data-preset="glass"] .uni-select,
+  html[data-preset="glass"] .toolbar .sortpanel,
+  html[data-preset="glass"] .sortpanel select,
+  html[data-preset="glass"] .frow input,
+  html[data-preset="glass"] .frow select,
+  html[data-preset="glass"] .frow textarea,
+  html[data-preset="glass"] .prefs select,
+  html[data-preset="glass"] .pref-colorfield input,
+  html[data-preset="glass"] .palette-box input,
+  html[data-preset="glass"] .msheet-search,
+  html[data-preset="glass"] .card.uni .uni-facts,
+  html[data-preset="glass"] .pcard .pcard-facts,
+  html[data-preset="glass"] .success .ref,
+  html[data-preset="glass"] .socialrow span,
+  html[data-preset="glass"] .socrow span{
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-tile-bg);
+    border-color:var(--glass-border);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  /* حالة فتح الفرز وتركيز الحقول وخطؤها بألوان الزجاج
+     نفسها حتى لا تضيع دلالتها بعد توحيد اللون */
+  html[data-preset="glass"] .sortbtn.open{
+    background-color:rgba(124,108,240,.34);
+    border-color:rgba(200,192,255,.42)}
+  html[data-preset="glass"] .frow input:focus,
+  html[data-preset="glass"] .frow select:focus,
+  html[data-preset="glass"] .frow textarea:focus,
+  html[data-preset="glass"] .prefs select:focus,
+  html[data-preset="glass"] .uni-select:focus,
+  html[data-preset="glass"] .sortpanel select:focus,
+  html[data-preset="glass"] .pref-colorfield input:focus{
+    border-color:rgba(255,255,255,.34);
+    box-shadow:0 0 0 3px rgba(165,176,255,.24)}
+  html[data-preset="glass"] .frow.invalid input,
+  html[data-preset="glass"] .frow.invalid select,
+  html[data-preset="glass"] .frow.invalid textarea,
+  html[data-preset="glass"] .frow [aria-invalid="true"]{
+    border-color:var(--error);box-shadow:var(--ring-error)}
+  html[data-preset="glass"] select option{
+    background-color:#1B2048;color:#fff}
+  /* مربعات الاختيار (رسمية فقط/مفحوصة فقط) وأزرار
+     الاختيار: كانت بمظهر النظام الداكن؛ بلاطة الزجاج
+     نفسها وبنفس الحجم والشكل، والتحديد بنفسجي بعلامة
+     بيضاء كما في الشرائح المفعّلة */
+  html[data-preset="glass"] input[type="checkbox"],
+  html[data-preset="glass"] input[type="radio"]{
+    appearance:none;-webkit-appearance:none;
+    background-image:var(--glass-sheen);
+    background-color:var(--glass-tile-bg);
+    border:1px solid var(--glass-border-strong);
+    border-radius:5px;cursor:pointer}
+  html[data-preset="glass"] input[type="radio"]{border-radius:50%}
+  html[data-preset="glass"] input[type="checkbox"]:checked{
+    background-color:rgba(124,108,240,.55);
+    border-color:rgba(200,192,255,.55);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size:12px 12px;background-position:center;
+    background-repeat:no-repeat}
+  html[data-preset="glass"] input[type="radio"]:checked{
+    background-color:rgba(124,108,240,.55);
+    border-color:rgba(200,192,255,.55);
+    background-image:radial-gradient(circle,#fff 0 4px,transparent 5px)}
+}
+/* تقليل الشفافية أو غياب التمويه الخلفي: أسطح شبه معتمة
+   بالدرجات نفسها حتى لا يضعف تباين النص أبداً */
+@media(prefers-reduced-transparency:reduce){
+  html[data-preset="glass"]{
+    --glass-card-bg:rgba(17,21,44,.96);
+    --glass-panel-bg:rgba(15,19,42,.98);
+    --glass-float-bg:rgba(16,20,44,.97);
+    --glass-inset-bg:rgba(9,12,30,.96)}
+  html[data-preset="glass"] body::before{
+    background:linear-gradient(165deg,#0B1030,#070B22 46%,#0A0E2A)}
+  html[data-preset="glass"] *,
+  html[data-preset="glass"] *::before,
+  html[data-preset="glass"] *::after{
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or
+  (-webkit-backdrop-filter:blur(1px))){
+  html[data-preset="glass"]{
+    --glass-card-bg:rgba(17,21,44,.96);
+    --glass-panel-bg:rgba(15,19,42,.98);
+    --glass-float-bg:rgba(16,20,44,.97);
+    --glass-inset-bg:rgba(9,12,30,.96)}
+}
+@media print{
+  html[data-preset="glass"] body::before{display:none}
+}
 </style>
-</head>
+<meta property="og:title" content="نَسَق | الدليل الرقمي السوري 2026"><meta property="og:description" content="مساحة سورية تجمع وتسهّل الوصول إلى المعلومات والروابط الموثوقة في مكان واحد"><meta property="og:image" content="https://oskar73.github.io/nasaq-syrian-digital-directory/og-image.jpg"><meta property="og:url" content="https://oskar73.github.io/nasaq-syrian-digital-directory/"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="assets/manifest.json"><link rel="apple-touch-icon" href="assets/icon-180.png"></head>
 <body>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-in">
@@ -5868,6 +7119,9 @@ var PREF_CURRENCIES=[["SYP","ليرة سورية","Syrian pound"],["USD","دول
 var ROSE_ACCENT="#E85D8A",ROSE_BG="#1E0E1A";
 /* سمة «الثيم السوري»: أخضر سوري عميق على خلفية غابة داكنة */
 var SYRIAN_ACCENT="#176B43",SYRIAN_BG="#101B16";
+/* سمة «الثيم الزجاجي»: بنفسجي-أزرق على كحلي منتصف الليل، وأسطح
+   زجاجية شفافة مموّهة في قسمها الخاص آخر الأنماط */
+var GLASS_ACCENT="#5565E4",GLASS_BG="#0A0F24";
 var PREF_DEFAULTS={city:"",country:"SY",currency:"SYP",appearance:"system",language:"ar",
  font:"alan",fontDefaultVersion:2,headingFont:"",accent:"",bg:"default",bgCustom:"#0D1729"};
 var prefs=(function(){
@@ -5916,6 +7170,9 @@ var PREF_I18N={
   bgDefault:"الافتراضية",bgBlack:"أسود نقي",bgCustom:"مخصص",
   accentCustom:"لون مخصص",bgPick:"اختر لون الخلفية",
   studio:"استوديو المظهر",themes:"سمات جاهزة",mode:"وضع العرض",general:"عام",
+  glass:"تجربة الزجاج",
+  glassHint:"لشريط التنقل والوصول السريع على سطح المكتب فقط",
+  glassOn:"مفعّلة",glassOff:"مطفأة",
   themesBtn:"الثيمات واستوديو المظهر",closeThemes:"إغلاق استوديو المظهر",
   resetAppearance:"استعادة المظهر الافتراضي",resetAll:"إعادة تعيين كل الإعدادات",
   fontSample:"دليل سوريا",
@@ -5934,6 +7191,9 @@ var PREF_I18N={
   bgDefault:"Default",bgBlack:"Pure black",bgCustom:"Custom",
   accentCustom:"Custom color",bgPick:"Pick a background color",
   studio:"Appearance Studio",themes:"Theme presets",mode:"Display mode",general:"General",
+  glass:"Glass experiment",
+  glassHint:"Desktop navigation and quick access only",
+  glassOn:"On",glassOff:"Off",
   themesBtn:"Themes and appearance studio",closeThemes:"Close appearance studio",
   resetAppearance:"Restore default appearance",resetAll:"Reset all settings",
   fontSample:"دليل سوريا"}
@@ -6107,7 +7367,8 @@ var THEME_PRESETS=[/* [ar,en,appearance,accent,bg,preview,surface,dot,bgCustom?]
  ["أسود نقي","Pure black","dark","","black","#000000","#141414","#A9C5FF"],
  ["زمردي ليلي","Emerald","dark","#0E9F6E","custom","#06231B","#17332B","#0E9F6E","#06231B"],
  ["بنفسجي ليلي","Violet","dark","#7C5CFC","custom","#170F33","#2A2148","#7C5CFC","#170F33"],
- ["الثيم السوري","Syrian","dark",SYRIAN_ACCENT,"custom",SYRIAN_BG,SYRIAN_ACCENT,"#B83D43",SYRIAN_BG]];
+ ["الثيم السوري","Syrian","dark",SYRIAN_ACCENT,"custom",SYRIAN_BG,SYRIAN_ACCENT,"#B83D43",SYRIAN_BG],
+ ["الثيم الزجاجي","Glass","dark",GLASS_ACCENT,"custom",GLASS_BG,"#1B2247","#A9B6E8",GLASS_BG]];
 function presetMatches(p){
   return prefs.appearance===p[2]&&(prefs.accent||"").toUpperCase()===p[3].toUpperCase()&&
     prefs.bg===p[4]&&(!p[8]||(prefs.bgCustom||"").toUpperCase()===p[8]);
@@ -6157,7 +7418,11 @@ var CUSTOM_VARS=["--bg","--surface","--elevated","--surface2","--ink","--muted",
  "--sky-ink","--teal-ink","--teal-soft","--purple-ink","--gold-ink",
  "--champagne-ink","--silver-ink","--ornament","--ornament-warm",
  "--separator","--border-gold","--hairline-gold","--red","--fav-pink",
- "--amber","--amber-soft","--damascus"];
+ "--amber","--amber-soft","--damascus",
+ /* متغيرات الزجاج والتراكب: تضبطها «الثيم الزجاجي» وحدها،
+    وإزالتها هنا تعيد قيم CSS الأصلية لبقية السمات حرفياً */
+ "--nav-glass","--nav-border","--dock-glass","--dock-border",
+ "--border","--border-strong","--glow","--inner-hi","--overlay"];
 function applyCustomColors(){
   var root=document.documentElement,st=root.style;
   CUSTOM_VARS.forEach(function(v){st.removeProperty(v)});
@@ -6279,6 +7544,54 @@ function applyCustomColors(){
       "--premium-shadow-hover":"0 2px 5px rgba(4,10,7,.48),0 28px 56px -30px rgba(4,10,7,.9)"};
     for(var sv in syrianVars)st.setProperty(sv,syrianVars[sv]);
   }
+  if(dark&&accent.toUpperCase()===GLASS_ACCENT&&bgHex.toUpperCase()===GLASS_BG){
+    /* «الثيم الزجاجي» بدرجاته الكاملة لا باشتقاق عام: كحلي منتصف
+       الليل #0A0F24 قاعدةً، وبنفسجي-أزرق #5565E4 هويةً، وأسطح
+       كحلية بنفسجية عميقة تحمل الشفافية والتمويه في قسم CSS
+       الخاص به آخر الأنماط (data-preset="glass"). النص أبيض مائل
+       للبنفسجي والثانوي فضي بنفسجي بتباين مقروء، ولمسة الشمبين
+       الذهبية محفوظة صغيرة كما هي (حرف «ن» والخيط الذهبي
+       والنجوم) فتبقى هوية نَسَق حاضرة داخل الزجاج. الشعار
+       الوطني وساعة دمشق ولوحة الروزنامة بألوانهم الأصلية، وأي
+       تعديل يدوي على اللون أو الخلفية يخرج منها إلى الاشتقاق
+       العام كالمعتاد، واختيار أي سمة أخرى يعيدها حرفياً. */
+    root.setAttribute("data-preset","glass");
+    var glassVars={
+      "--surface":"#12172F","--elevated":"#1A2042","--surface2":"#20274C",
+      "--ink":"#F4F6FF","--muted":"#B8C1DF","--line":"rgba(255,255,255,.12)",
+      "--primary":GLASS_ACCENT,"--primary-hover":"#6676EC",
+      "--primary-active":"#4656CC","--primary-ink":"#C9CFFF",
+      "--primary-soft":"rgba(139,124,246,.18)","--focus":"#B9C2FF","--on-primary":"#FFFFFF",
+      "--blue":GLASS_ACCENT,"--blue-deep":"#4353C4","--blue-dark":"#131A45",
+      "--blue-light":"#9AA8E8","--blue-soft":"#C9D2F5",
+      "--sky":"#93B4E8","--purple":"#A58FE8","--tip-bg":"rgba(14,18,40,.88)",
+      "--sky-ink":"#AEC6F2","--teal-ink":"#6FE3D2","--teal-soft":"rgba(63,200,180,.14)",
+      "--purple-ink":"#CBBBF5","--gold-ink":"#D9C48F",
+      "--champagne-ink":"#EAD9AC","--silver-ink":"#C2C9DE",
+      "--ornament":"#93A5DE","--ornament-warm":"#B7A6E8",
+      "--separator":"rgba(255,255,255,.10)","--border-gold":"rgba(255,255,255,.14)",
+      "--hairline-gold":"rgba(198,173,123,.28)",
+      "--red":"#FF8FA3","--fav-pink":"#F28BB4",
+      "--amber":"#E4C66A","--amber-soft":"rgba(228,198,106,.14)",
+      "--nav-glass":"rgba(13,17,38,.38)",
+      "--nav-border":"rgba(255,255,255,.12)",
+      "--dock-glass":"rgba(15,19,42,.40)",
+      "--dock-border":"rgba(255,255,255,.14)",
+      "--border":"rgba(255,255,255,.13)",
+      "--border-strong":"rgba(255,255,255,.21)",
+      "--glow":"rgba(124,110,240,.16)",
+      "--inner-hi":"inset 0 1px 0 rgba(255,255,255,.16)",
+      "--overlay":"rgba(4,6,20,.45)",
+      "--damascus":'url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27104%27%20height%3D%27104%27%20viewBox%3D%270%200%20104%20104%27%3E%3Cpath%20d%3D%27M33%2033h38v38H33ZM52%2025l27%2027-27%2027-27-27ZM61.2%2055.8l-5.4%205.4h-7.6l-5.4-5.4v-7.6l5.4-5.4h7.6l5.4%205.4ZM52%2048.8l3.2%203.2-3.2%203.2-3.2-3.2ZM52-6.5l6.5%206.5-6.5%206.5-6.5-6.5ZM52%2097.5l6.5%206.5-6.5%206.5-6.5-6.5ZM-6.5%2052l6.5-6.5%206.5%206.5-6.5%206.5ZM97.5%2052l6.5-6.5%206.5%206.5-6.5%206.5ZM0-8l8%208-8%208-8-8ZM104-8l8%208-8%208-8-8ZM0%2096l8%208-8%208-8-8ZM104%2096l8%208-8%208-8-8ZM52%206.5V25M52%2079v18.5M6.5%2052H25M79%2052h18.5M4.5%204.5L33%2033M99.5%204.5L71%2033M4.5%2099.5L33%2071M99.5%2099.5L71%2071%27%20fill%3D%27none%27%20stroke%3D%27%238FA2F5%27%20stroke-opacity%3D%271%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E")',
+      "--shadow":"0 18px 42px -22px rgba(2,4,16,.66),0 4px 14px -8px rgba(2,4,16,.42)",
+      "--shadow-lg":"0 32px 70px -30px rgba(2,4,16,.78)",
+      "--card-shadow":"0 20px 44px -24px rgba(2,4,16,.68),0 5px 16px -9px rgba(2,4,16,.42)",
+      "--nav-shadow":"0 16px 38px -24px rgba(2,4,16,.70),inset 0 1px 0 rgba(255,255,255,.14)",
+      "--dock-shadow":"0 24px 52px -22px rgba(2,4,16,.72),0 6px 18px -9px rgba(2,4,16,.45),inset 0 1px 0 rgba(255,255,255,.16)",
+      "--premium-shadow":"0 22px 48px -26px rgba(2,4,16,.70)",
+      "--premium-shadow-hover":"0 28px 58px -28px rgba(2,4,16,.78)"};
+    for(var gv in glassVars)st.setProperty(gv,glassVars[gv]);
+  }
   var mc=document.getElementById("themeColor");
   if(mc)mc.setAttribute("content",bgHex||(dark?"#0D1729":"#F3F7FF"));
 }
@@ -6374,6 +7687,42 @@ function modeSectionHtml(){
       ["dark",t.dark,"solar:moon-linear"],
       ["system",t.system,"solar:monitor-linear"]],prefs.appearance)+'</div></div>';
 }
+/* تجربة الزجاج: اختيار مستقل تماماً عن التفضيلات والسمات، مطفأ
+   افتراضياً. التفعيل يضبط data-glass="on" على الجذر ويحفظ علامة
+   صغيرة، والإطفاء يزيل السمة والعلامة معاً فيعود التصميم الأصلي
+   حرفياً بلا أي أثر. القواعد كلها في قسم «تجربة الزجاج» آخر
+   الأنماط، مقيدة بسطح المكتب وبشريط التنقل والوصول السريع فقط. */
+function glassOn(){
+  return document.documentElement.getAttribute("data-glass")==="on";
+}
+function setGlass(on){
+  var root=document.documentElement;
+  try{
+    if(on){root.setAttribute("data-glass","on");
+      localStorage.setItem("sdd:glass-experiment","1")}
+    else{root.removeAttribute("data-glass");
+      localStorage.removeItem("sdd:glass-experiment")}
+  }catch(e){
+    if(on)root.setAttribute("data-glass","on");
+    else root.removeAttribute("data-glass");
+  }
+}
+function glassSectionHtml(){
+  var t=PREF_I18N[prefs.language],on=glassOn();
+  return '<div class="studio-sec"><div class="glass-row">'+
+    '<span class="pref-label"><span class="pic">'+
+    '<iconify-icon icon="solar:widget-2-linear" width="19"></iconify-icon></span>'+
+    '<span><b>'+esc(t.glass)+'</b><small>'+esc(t.glassHint)+'</small>'+
+    '</span></span>'+
+    '<span class="glass-state" id="glassState">'+
+    esc(on?t.glassOn:t.glassOff)+'</span>'+
+    '<button type="button" class="glass-switch'+(on?" on":"")+
+    '" id="glassToggle" role="switch" aria-checked="'+on+
+    '" aria-label="'+esc(t.glass)+'">'+
+    '<span class="gs-track" aria-hidden="true">'+
+    '<span class="gs-thumb"></span></span></button>'+
+    '</div></div>';
+}
 function fontSectionHtml(){
   var t=PREF_I18N[prefs.language];
   return '<div class="studio-sec">'+studioHead("solar:text-linear",t.font,t.fontHint)+
@@ -6448,6 +7797,12 @@ function syncStudioState(panel){
   $$("[data-fontopt]",panel).forEach(function(b){
     var on=prefs.font===b.getAttribute("data-fontopt");
     b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  var gt=$("#glassToggle",panel);
+  if(gt){var gon=glassOn(),t=PREF_I18N[prefs.language];
+    gt.classList.toggle("on",gon);
+    gt.setAttribute("aria-checked",gon);
+    var gs=$("#glassState",panel);
+    if(gs)gs.textContent=gon?t.glassOn:t.glassOff}
   var ci=$("#prefAccentColor",panel),hi=$("#prefAccentHex",panel);
   if(ci)ci.value=cur;if(hi&&document.activeElement!==hi)hi.value=cur;
   var dot=$('[data-prefseg="bg"][data-val="custom"] .seg-dot',panel);
@@ -6482,6 +7837,7 @@ function prefsPanelClick(ev){
     return}
   if(ev.target.closest("#prefsReset")){
     for(var k in PREF_DEFAULTS)prefs[k]=PREF_DEFAULTS[k];
+    setGlass(false);
     applyAppearance();applyFont();applyLanguage();renderPrefs();savePrefs(true);
     refreshHeroEyebrow();
     toast(PREF_I18N[prefs.language].reset,"solar:refresh-linear")}
@@ -6525,6 +7881,7 @@ function renderThemes(){
    themePresetsHtml()+'</div>'+
    accentSectionHtml()+
    modeSectionHtml()+
+   glassSectionHtml()+
    backgroundSectionHtml()+
    '<div class="prefs-foot"><span class="prefs-saved" id="themesSaved">'+
      '<iconify-icon icon="solar:check-circle-linear" width="16"></iconify-icon>'+
@@ -6556,6 +7913,13 @@ function initPrefs(){
   var themePanel=$("#themePanel");
   themePanel.addEventListener("click",function(ev){
     if(ev.target.closest("#themesClose")){closeThemes(true);return}
+    if(ev.target.closest("#glassToggle")){
+      var gon=!glassOn();setGlass(gon);
+      syncStudioState(themePanel);savePrefs(true);
+      toast(gon?"فُعّلت تجربة الزجاج — تظهر على سطح المكتب فقط"
+        :"أُطفئت تجربة الزجاج — عاد التصميم الأصلي كما كان",
+        "solar:widget-2-linear");
+      return}
     var b=ev.target.closest("[data-preset]");
     if(b&&applyPreset(+b.getAttribute("data-preset"))){
       syncStudioState(themePanel);savePrefs(true);return}
@@ -6580,6 +7944,7 @@ function initPrefs(){
     if(ev.target.closest("#prefAppearanceReset")){
       prefs.appearance="system";
       prefs.accent="";prefs.bg="default";prefs.bgCustom="#0D1729";
+      setGlass(false);
       applyAppearance();syncStudioState(themePanel);savePrefs(true);
       refocusIn(themePanel,"#prefAppearanceReset")}
   });
@@ -9324,6 +10689,7 @@ function bindPrivacy(){
       if(k.indexOf("sdd:")===0)localStorage.removeItem(k)})}catch(e){}
     if(window.caches&&caches.keys)caches.keys().then(function(keys){
       keys.forEach(function(k){if(k.indexOf("sdd-")===0)caches.delete(k)})}).catch(function(){});
+    document.documentElement.removeAttribute("data-glass");
     favs=[];recent=[];navRecent=[];quick=["anjez","shamcash","sana","cb","mofa-app","syriatel"];
     if(typeof resetDockPosition==="function")resetDockPosition(false);
     homeView="grid";catView="grid";
